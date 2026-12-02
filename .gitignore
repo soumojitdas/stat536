@@ -49,6 +49,9 @@
 # Week 13 (Gibbs and Langevin part, before HMC)
 !lecture-slides/week13-gibbs-sampling.html
 
+# Week 15
+!lecture-slides/week15-stan-and-hierarchical-models.html
+
 # Weeks 15-16 (Stan chapter scripts with saved fits, and answers)
 !lecture-slides/stan-ch1-ch2.zip
 !lecture-slides/stan-ch1-ch2-answers.zip

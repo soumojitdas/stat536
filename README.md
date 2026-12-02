@@ -17,6 +17,7 @@ Lecture slides for STAT 536, Fall 2026.
 | 11 | Markov Chains | [View](https://soumojitdas.github.io/stat536/lecture-slides/week11-markov-chains.html) |
 | 12 | Metropolis & Metropolis–Hastings | [View](https://soumojitdas.github.io/stat536/lecture-slides/week12-metropolis-hastings.html) |
 | 13 | Gibbs Sampling and Langevin Proposals | [View](https://soumojitdas.github.io/stat536/lecture-slides/week13-gibbs-sampling.html) |
+| 15 | Stan and Hierarchical Models | [View](https://soumojitdas.github.io/stat536/lecture-slides/week15-stan-and-hierarchical-models.html) |
 
 ## Labs
 
