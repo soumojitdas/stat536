@@ -34,6 +34,17 @@ Lecture slides for STAT 536, Fall 2026.
 | 12 | Metropolis–Hastings | [View](https://soumojitdas.github.io/stat536/labs/lab10-metropolis-hastings-handout.html) ([Solutions](https://soumojitdas.github.io/stat536/labs/lab10-metropolis-hastings.html)) |
 | 13 | Gibbs Sampling and Langevin Proposals | [View](https://soumojitdas.github.io/stat536/labs/lab11-gibbs-and-langevin-handout.html) ([Solutions](https://soumojitdas.github.io/stat536/labs/lab11-gibbs-and-langevin.html)) |
 
+## Stan Scripts
+
+R scripts for the Stan chapters of weeks 15 and 16, each with its saved fits. Unzip them into the same folder.
+
+| Chapters | Topic | Link |
+|----------|-------|------|
+| 1–2 | A First Stan Program & Eight Schools | [Download](https://soumojitdas.github.io/stat536/lecture-slides/stan-ch1-ch2.zip) ([Answers](https://soumojitdas.github.io/stat536/lecture-slides/stan-ch1-ch2-answers.zip)) |
+| 3 | The Same Model in Other Fields | [Download](https://soumojitdas.github.io/stat536/lecture-slides/stan-ch3.zip) ([Answers](https://soumojitdas.github.io/stat536/lecture-slides/stan-ch3-answers.zip)) |
+| 4–5 | Regression with Groups & Two Grouping Factors | [Download](https://soumojitdas.github.io/stat536/lecture-slides/stan-ch4-ch5.zip) ([Answers](https://soumojitdas.github.io/stat536/lecture-slides/stan-ch4-ch5-answers.zip)) |
+| 6–7 | Counts over Time & Censored Times | [Download](https://soumojitdas.github.io/stat536/lecture-slides/stan-ch6-ch7.zip) ([Answers](https://soumojitdas.github.io/stat536/lecture-slides/stan-ch6-ch7-answers.zip)) |
+
 ## Instructor
 
 Soumojit Das

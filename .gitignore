@@ -49,6 +49,16 @@
 # Week 13 (Gibbs and Langevin part, before HMC)
 !lecture-slides/week13-gibbs-sampling.html
 
+# Weeks 15-16 (Stan chapter scripts with saved fits, and answers)
+!lecture-slides/stan-ch1-ch2.zip
+!lecture-slides/stan-ch1-ch2-answers.zip
+!lecture-slides/stan-ch3.zip
+!lecture-slides/stan-ch3-answers.zip
+!lecture-slides/stan-ch4-ch5.zip
+!lecture-slides/stan-ch4-ch5-answers.zip
+!lecture-slides/stan-ch6-ch7.zip
+!lecture-slides/stan-ch6-ch7-answers.zip
+
 # ========================================
 # LABS (HTML only, no source files, HTML files are generated with embedded resources)
 # ========================================
