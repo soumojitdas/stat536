@@ -1219,7 +1219,7 @@ Soumojit Das
 <li>Metropolis–Hastings and Gibbs: a sampler written for each model, with the full conditionals derived by hand and a proposal scale tuned by trial.</li>
 <li>Hamiltonian Monte Carlo: the gradient of <span class="math inline">\(\log\pi\)</span> carries long moves that are still accepted. Stan runs NUTS, a version of it, on any model written as a log density with continuous parameters.</li>
 <li>These meetings fit hierarchical models in Stan, through <code>cmdstanr</code>, each of you on your own laptop.</li>
-<li>One script per chapter: <code>ch1-pumps.R</code>, <code>ch2-eight-schools.R</code>, <code>ch3-other-fields.R</code>. Set the working directory to the script’s folder and run the sections in order; a code block on a slide opens with the label of its section.</li>
+<li>One script per chapter: <code>ch1-pumps.R</code>, <code>ch2-eight-schools.R</code>, <code>ch3-other-fields.R</code>. Set the working directory to the script’s folder and run the sections in order.</li>
 <li>If the compile or the sampling fails on your machine, the commented line under each sampling section loads the saved fit from <code>fits/</code>.</li>
 </ul>
 <p>where <span class="math inline">\(\pi\)</span>: the target density, here a posterior; NUTS: the No-U-Turn Sampler.</p>
@@ -1670,7 +1670,7 @@ Soumojit Das
 <p>Run <code>c2-setup</code>, <code>c2-data</code>.</p>
 </div>
 <ul>
-<li>A classic educational study examined the effect of coaching programs on SAT scores across 8 schools (Rubin, 1981). Each school ran an experiment. Treatment group: received coaching; control group: no coaching; outcome: SAT-Verbal score improvement.</li>
+<li>Eight schools each ran a randomized experiment on SAT-Verbal coaching (Rubin, 1981). In each, students were assigned to coaching or control, and the treatment effect was estimated by comparing the two groups.</li>
 </ul>
 <div class="tight-table">
 <table class="caption-top">
@@ -1716,10 +1716,10 @@ Soumojit Das
 <div class="tight-list">
 <p>Research questions:</p>
 <ol type="1">
-<li>Is coaching effective on average? (Is <span class="math inline">\(\mu &gt; 0\)</span>?)</li>
-<li>How much does effectiveness vary across schools? (What is <span class="math inline">\(\tau\)</span>?)</li>
-<li>Which schools benefited most from coaching?</li>
-<li>Should we recommend the program for a new school?</li>
+<li>Does coaching raise scores on average? (Is <span class="math inline">\(\mu &gt; 0\)</span>?)</li>
+<li>How much do the effects vary from school to school? (What is <span class="math inline">\(\tau\)</span>?)</li>
+<li>Which schools gained the most?</li>
+<li>What would happen in a ninth school?</li>
 </ol>
 </div>
 <p>where <span class="math inline">\(y_j\)</span>: estimated treatment effect in school <span class="math inline">\(j\)</span> (point estimate from experiment); <span class="math inline">\(\sigma_j\)</span>: standard error of the estimate in school <span class="math inline">\(j\)</span>; <span class="math inline">\(\mu\)</span>, <span class="math inline">\(\tau\)</span>: the mean and the standard deviation of the effects across schools.</p>
@@ -1745,7 +1745,7 @@ Soumojit Das
 </div><div class="column" style="width:44%;">
 <ul>
 <li>Orange, no pooling (separate analysis per group): <span class="math inline">\(\hat\theta_j = y_j\)</span>, standard error <span class="math inline">\(\sigma_j\)</span>. High variance: school A’s interval runs from 3.3 to 52.7.</li>
-<li>Green, complete pooling (ignore groups): one effect for all, <span class="math inline">\(\bar y_w = 7.69\)</span>, standard error 4.07. It loses information.</li>
+<li>Green, complete pooling (ignore groups): one effect for all, <span class="math inline">\(\bar y_w = 7.69\)</span>, standard error 4.07. It assumes the schools are identical.</li>
 <li>Blue, partial pooling via a hierarchical model, the <span class="math inline">\(\theta_j\)</span> drawn from <span class="math inline">\(\Normal(\mu, \tau^2)\)</span>: posterior means 5.40 to 8.27, with 90% posterior intervals.</li>
 <li>Partial pooling lies between the two extremes, and the posterior of <span class="math inline">\(\tau\)</span> decides where. <!-- NEW 2026 --></li>
 </ul>
@@ -1761,7 +1761,7 @@ y_j \mid \theta_j, \sigma_j &amp;\sim \Normal(\theta_j, \sigma_j^2) &amp;&amp; \
 \tau &amp;\sim \text{Cauchy}^+(0, 5) &amp;&amp; \text{(Half-Cauchy prior)}
 \end{aligned}\]</span></p>
 <ul>
-<li>Groups are exchangeable if we believe they are similar enough that we would not change our model if we permuted the group labels: the 8 schools, with no reason to expect systematic differences.</li>
+<li>The eight schools are exchangeable: we have no reason to distinguish them before seeing their data, so the model treats their labels as interchangeable.</li>
 <li>If groups are not exchangeable, we should include group-level covariates in the model.</li>
 </ul>
 <p>where <span class="math inline">\(y_j\)</span>: the estimated treatment effect in school <span class="math inline">\(j\)</span>; <span class="math inline">\(\theta_j\)</span>: the true treatment effect in school <span class="math inline">\(j\)</span>; <span class="math inline">\(\mu\)</span>: the average treatment effect across all schools; <span class="math inline">\(\tau\)</span>: between-school variability, the standard deviation of the <span class="math inline">\(\theta_j\)</span>; <span class="math inline">\(\sigma_j\)</span>: known (estimated from within-school experiments); <span class="math inline">\(\text{Cauchy}^+(0, 5)\)</span>: the Cauchy distribution with scale 5, on <span class="math inline">\(\tau &gt; 0\)</span>.</p>
@@ -2067,9 +2067,9 @@ y_j \mid \theta_j, \sigma_j &amp;\sim \Normal(\theta_j, \sigma_j^2) &amp;&amp; \
 <div class="column" style="width:55%;">
 <p>For discussion:</p>
 <ol type="1">
-<li>Based on these probabilities, would you recommend the coaching program? What does the value of <span class="math inline">\(\tau\)</span> tell us about consistency of effects across schools?</li>
-<li>Which schools experienced the most shrinkage? Why? Relate your answer to the observed effect size, the standard error <span class="math inline">\(\sigma_j\)</span>, and the estimated value of <span class="math inline">\(\tau\)</span>.</li>
-<li>The blue dashed line represents the population mean <span class="math inline">\(\mu\)</span>. Describe the pattern of shrinkage. Are extreme values (positive or negative) shrunk more or less than moderate values?</li>
+<li>The posterior probability that coaching helps on average is high, and <span class="math inline">\(\tau\)</span> is poorly determined by eight schools. Would you recommend the program to a new school?</li>
+<li>Which schools moved the most in points, and which kept the least weight on their own estimate? What about each one’s <span class="math inline">\(\sigma_j\)</span> and observed effect makes that happen?</li>
+<li>Are the schools with extreme estimates moved more or less, in points, than the schools near the middle? What determines how far a school moves?</li>
 </ol>
 </div><div class="column" style="width:45%;">
 <p>From the draws of <code>fit_nc</code>, each in a few lines: <!-- NEW 2026 --></p>
@@ -2143,7 +2143,7 @@ y_j \mid \theta_j, \sigma_j &amp;\sim \Normal(\theta_j, \sigma_j^2) &amp;&amp; \
 <p>Run <code>c3-setup</code>, <code>c3-bcg-data</code>.</p>
 </div>
 <ul>
-<li>The BCG (Bacillus Calmette-Guérin) vaccine for tuberculosis has been tested in 13 clinical trials conducted in different locations worldwide (Colditz et al., 1994). The results are conflicting: some trials show strong protection, others show no effect or even harm.</li>
+<li>Thirteen clinical trials of the BCG vaccine for tuberculosis, conducted in different locations over three decades (Colditz et al., 1994), disagree: some show strong protection, others show none or worse.</li>
 <li>The question: should we recommend the BCG vaccine? If so, how effective is it?</li>
 </ul>
 <div class="tight-table tiny-table">
@@ -2327,7 +2327,6 @@ y_j \mid \theta_j, \sigma_j &amp;\sim \Normal(\theta_j, \sigma_j^2) &amp;&amp; \
 <p>Run <code>c3-bcg-effect-sizes</code>.</p>
 </div>
 <ul>
-<li><p>This is a classic meta-analysis problem: combining results from multiple studies to estimate an overall treatment effect.</p></li>
 <li><p>For each study <span class="math inline">\(j\)</span>, we calculate the log odds ratio: <span class="math display">\[y_j = \text{LOR}_j = \log\left(\frac{\text{odds of TB in vaccinated}}{\text{odds of TB in control}}\right) = \log\left(\frac{t_{\text{pos}}/t_{\text{neg}}}{c_{\text{pos}}/c_{\text{neg}}}\right)\]</span></p></li>
 <li><p><span class="math inline">\(y_j &lt; 0\)</span>: vaccine reduces TB risk (protective); <span class="math inline">\(y_j = 0\)</span>: no effect; <span class="math inline">\(y_j &gt; 0\)</span>: vaccine increases TB risk (harmful).</p></li>
 <li><p>The sampling variance for each study is approximately <span class="math display">\[\sigma_j^2 \approx \frac{1}{t_{\text{pos}}} + \frac{1}{t_{\text{neg}}} + \frac{1}{c_{\text{pos}}} + \frac{1}{c_{\text{neg}}}\]</span></p></li>
@@ -2381,7 +2380,7 @@ y_j \mid \theta_j, \sigma_j &amp;\sim \Normal(\theta_j, \sigma_j^2) \\
 \tau &amp;\sim \text{Cauchy}^+(0, 1)
 \end{aligned}\]</span></p>
 <ul>
-<li>This has the exact same structure as Eight Schools: each study gives an effect estimate with known standard error. The prior scale of <span class="math inline">\(\tau\)</span> is 1 here.</li>
+<li>Each study gives an effect estimate with known standard error: chapter 2’s model, with the prior scale of <span class="math inline">\(\tau\)</span> set to 1.</li>
 <li>It runs on chapter 2’s compiled program; if chapter 2 ran in this folder, nothing compiles. No divergent transition on any of the eight seeds. <!-- NEW 2026 --></li>
 </ul>
 </div></div>
